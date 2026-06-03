@@ -6,10 +6,10 @@ export PATH
 #	System Required: Linux (Debian/Ubuntu/CentOS/RHEL)
 #	Description: AnyTLS-RS 安装管理脚本
 #	Author: 春夏
-#	Home: https://aapsl.com
+#	Home: https://aapls.com
 #=================================================
 
-sh_ver="0.1.1"
+sh_ver="0.1.2"
 repo_owner="ssrlive"
 repo_name="anytls-rs"
 shell_url="https://raw.githubusercontent.com/xOS/AnyTLS/master/anytls.sh"
@@ -201,7 +201,6 @@ readConfig(){
 	anytls_skip_cert_verify="${ANYTLS_SKIP_CERT_VERIFY:-true}"
 	anytls_log_level="${ANYTLS_LOG_LEVEL:-info}"
 	anytls_padding_scheme="${ANYTLS_PADDING_SCHEME:-${scheme_file}}"
-	hostip="${ANYTLS_PUBLIC_HOST:-}"
 }
 
 writeConfig(){
@@ -218,7 +217,6 @@ ANYTLS_SNI=$(printf '%q' "${anytls_sni}")
 ANYTLS_SKIP_CERT_VERIFY=$(printf '%q' "${anytls_skip_cert_verify}")
 ANYTLS_LOG_LEVEL=$(printf '%q' "${anytls_log_level}")
 ANYTLS_PADDING_SCHEME=$(printf '%q' "${anytls_padding_scheme}")
-ANYTLS_PUBLIC_HOST=$(printf '%q' "${hostip}")
 EOF
 	chmod 600 "${config_file}"
 }
@@ -689,7 +687,8 @@ setConfig(){
 viewConfig(){
 	checkInstalledStatus
 	readConfig
-	local public_host="${hostip:-$(detectPublicHost)}"
+	local public_host
+	public_host="$(detectPublicHost)"
 	local listen_port="${anytls_listen##*:}"
 	local node_name="${HOSTNAME:-$(hostname)}"
 	local allow_insecure="0"
