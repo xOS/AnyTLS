@@ -1,6 +1,6 @@
 # AnyTLS 管理脚本
 
-> AnyTLS Rust 版 [AnyTLS-RS](https://github.com/ssrlive/anytls-rs) 管理脚本，自用。
+> [anytls-go](https://github.com/anytls/anytls-go) 服务端安装管理脚本，自用。
 
 ## 使用
 
